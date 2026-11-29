@@ -1,15 +1,15 @@
 {
-  "version": "0.1.27",
+  "version": "0.1.28",
   "js": {
-    "file": "acrux-chat.v0.1.27.iife.js",
-    "integrity": "sha384-gWOxBR9P1j4ekwiHxRvurhdL6a846nR/Muq8RFpucPtDASqXyPfjk2CZd3rjkum5"
+    "file": "acrux-chat.v0.1.28.iife.js",
+    "integrity": "sha384-wJOEFKqwDmPUCRoWrUVff10rTcBJitljMYiQqqlqpa6IDMHGxktMm4xRKCx/TA/B"
   },
   "es": {
-    "file": "acrux-chat.v0.1.27.es.js",
-    "integrity": "sha384-kqwCsDnRHsNvk4xHWI0mF3cWy2IzhRkYtQXsWp3kHVgreURMGoi2XIT26PHDvxQL"
+    "file": "acrux-chat.v0.1.28.es.js",
+    "integrity": "sha384-32yTV8UOrjJpyiFoU7+150Tou5zkwgOItyIjkFel2lVDnD367Kc8q0ysiTltt0u7"
   },
   "css": {
-    "file": "style.v0.1.27.css",
+    "file": "style.v0.1.28.css",
     "integrity": "sha384-nlSGgFHOhyhjmReDsMo1FGPDXJ1aQ47sejyukN2n2r+CkIKFve/o7/IO5PLu25zA"
   }
 }

@@ -1157,7 +1157,7 @@ function be({ onSend: e, onTyping: n, onFileUpload: r, mode: i, disabled: a, pla
 	return /* @__PURE__ */ l("div", {
 		className: "acx:border-t acx:border-gray-200 acx:bg-white acx:px-3 acx:py-2",
 		children: /* @__PURE__ */ u("div", {
-			className: "acx:flex acx:items-end acx:gap-2",
+			className: "acx:flex acx:items-end acx:gap-2 acx:rounded-lg acx:has-[textarea:focus-visible]:ring-2 acx:has-[textarea:focus-visible]:ring-[#006383] acx:has-[textarea:focus-visible]:ring-offset-2",
 			children: [
 				i === "user" && r && /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("button", {
 					onClick: () => {

@@ -97,5 +97,10 @@
     "js": "sha384-gWOxBR9P1j4ekwiHxRvurhdL6a846nR/Muq8RFpucPtDASqXyPfjk2CZd3rjkum5",
     "es": "sha384-kqwCsDnRHsNvk4xHWI0mF3cWy2IzhRkYtQXsWp3kHVgreURMGoi2XIT26PHDvxQL",
     "css": "sha384-nlSGgFHOhyhjmReDsMo1FGPDXJ1aQ47sejyukN2n2r+CkIKFve/o7/IO5PLu25zA"
+  },
+  "0.1.28": {
+    "js": "sha384-wJOEFKqwDmPUCRoWrUVff10rTcBJitljMYiQqqlqpa6IDMHGxktMm4xRKCx/TA/B",
+    "es": "sha384-32yTV8UOrjJpyiFoU7+150Tou5zkwgOItyIjkFel2lVDnD367Kc8q0ysiTltt0u7",
+    "css": "sha384-nlSGgFHOhyhjmReDsMo1FGPDXJ1aQ47sejyukN2n2r+CkIKFve/o7/IO5PLu25zA"
   }
 }
