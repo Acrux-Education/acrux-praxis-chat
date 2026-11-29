@@ -179,6 +179,13 @@ describe('PLATDEV-1684 chat', () => {
     expect(tag(html, /<textarea[^>]*>/)).toContain('acx:placeholder:text-gray-500')
   })
 
+  // Round-1 item 11 (Paul, 29 Nov): the message box row shows a 2px #006383 ring while the textarea has keyboard focus
+  it('test_MessageInput_row_has_focus_ring_when_textarea_focus_visible', () => {
+    const html = render(<MessageInput onSend={() => {}} mode="user" />)
+
+    expect(html).toContain('acx:has-[textarea:focus-visible]:ring-2 acx:has-[textarea:focus-visible]:ring-[#006383] acx:has-[textarea:focus-visible]:ring-offset-2')
+  })
+
   // signin-chat-v2: 1.4.1, the selected tab gets a bar as well as colour
   it('test_TabBar_selected_tab_has_primary_bar_when_rendered', () => {
     const html = renderTabsWithNews('messages')
