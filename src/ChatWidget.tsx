@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import type { ChatWidgetProps } from './types'
 import { DEFAULTS } from './constants'
 import { ChatProvider, useChatContext } from './context/ChatContext'
@@ -19,6 +19,35 @@ export function ChatWidget(props: ChatWidgetProps) {
 function ChatWidgetInner({ position }: { position: 'bottom-right' | 'bottom-left' }) {
   const { state, dispatch } = useChatContext()
   const [isOpen, setIsOpen] = useState(false)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const launcherRef = useRef<HTMLButtonElement>(null)
+
+  // Opening is the person's own action, so focus moves into the panel
+  // (WCAG 2.4.3). The panel itself takes focus, not the message box, so no
+  // on-screen keyboard is raised on touch devices.
+  useEffect(() => {
+    if (isOpen) panelRef.current?.focus({ preventScroll: true })
+  }, [isOpen])
+
+  // Closing from inside the panel hands focus back to the launcher.
+  const closeAndReturnFocus = () => {
+    setIsOpen(false)
+    launcherRef.current?.focus({ preventScroll: true })
+  }
+
+  // Escape closes the panel wherever focus is (WCAG 2.4.11: on short screens
+  // the panel covers the page, and focus can sit on a control behind it).
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.isComposing) {
+        setIsOpen(false)
+        launcherRef.current?.focus({ preventScroll: true })
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [isOpen])
 
   const positionClasses = position === 'bottom-right'
     ? 'acx:right-4 acx:sm:right-6'
@@ -28,9 +57,11 @@ function ChatWidgetInner({ position }: { position: 'bottom-right' | 'bottom-left
     <div className="acrux-chat-widget">
       {isOpen && (
         <div
-          className={`acx:fixed acx:bottom-20 ${positionClasses} acx:z-[9999] acx:w-[380px] acx:max-w-[calc(100vw-2rem)] acx:h-[600px] acx:max-h-[calc(100vh-6rem)] acx:bg-white acx:rounded-2xl acx:shadow-2xl acx:flex acx:flex-col acx:overflow-hidden acx:animate-slide-up acx:[@media(max-height:499px)]:inset-0! acx:[@media(max-height:499px)]:h-auto! acx:[@media(max-height:499px)]:max-h-none! acx:[@media(max-height:499px)]:w-auto! acx:[@media(max-height:499px)]:max-w-none! acx:[@media(max-height:499px)]:rounded-none! acx:[@media(max-height:499px)]:overflow-y-auto!`}
+          className={`acx:fixed acx:bottom-20 ${positionClasses} acx:z-[9999] acx:w-[380px] acx:max-w-[calc(100vw-2rem)] acx:h-[600px] acx:max-h-[calc(100vh-6rem)] acx:bg-white acx:rounded-2xl acx:shadow-2xl acx:flex acx:flex-col acx:overflow-hidden acx:animate-slide-up acx:outline-none acx:[@media(max-height:499px)]:inset-0! acx:[@media(max-height:499px)]:h-auto! acx:[@media(max-height:499px)]:max-h-none! acx:[@media(max-height:499px)]:w-auto! acx:[@media(max-height:499px)]:max-w-none! acx:[@media(max-height:499px)]:rounded-none! acx:[@media(max-height:499px)]:overflow-y-auto!`}
           role="dialog"
           aria-label="Chat widget"
+          ref={panelRef}
+          tabIndex={-1}
         >
           <div className="acx:flex acx:items-center acx:justify-between acx:px-5 acx:py-4 acx:bg-primary-600 acx:text-white">
             <div className="acx:flex acx:items-center acx:gap-2.5">
@@ -40,7 +71,7 @@ function ChatWidgetInner({ position }: { position: 'bottom-right' | 'bottom-left
               <h2 className="acx:text-lg acx:font-semibold">Acrux Chat</h2>
             </div>
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={closeAndReturnFocus}
               className="acx:p-1 acx:rounded-md acx:bg-white acx:transition-colors acx:hover:bg-gray-100"
               aria-label="Close chat"
             >
@@ -66,6 +97,7 @@ function ChatWidgetInner({ position }: { position: 'bottom-right' | 'bottom-left
         isOpen={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         position={position}
+        buttonRef={launcherRef}
       />
     </div>
   )

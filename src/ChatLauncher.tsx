@@ -7,9 +7,10 @@ interface ChatLauncherProps {
   isOpen: boolean
   onClick: () => void
   position: WidgetPosition
+  buttonRef?: React.Ref<HTMLButtonElement>
 }
 
-export function ChatLauncher({ isOpen, onClick, position }: ChatLauncherProps) {
+export function ChatLauncher({ isOpen, onClick, position, buttonRef }: ChatLauncherProps) {
   const { state } = useChatContext()
 
   const positionClasses = position === 'bottom-right'
@@ -19,6 +20,7 @@ export function ChatLauncher({ isOpen, onClick, position }: ChatLauncherProps) {
   return (
     <div className={`acx:fixed acx:bottom-4 acx:sm:bottom-6 ${positionClasses} acx:z-[9999]`}>
       <button
+        ref={buttonRef}
         onClick={onClick}
         // PLATDEV-1685: 44px with a question mark, so it reads as help.
         className="acx-launcher-btn acx:relative acx:w-11 acx:h-11 acx:rounded-full acx:shadow-lg acx:transition-all acx:hover:scale-105 acx:flex acx:items-center acx:justify-center"
