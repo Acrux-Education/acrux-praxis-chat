@@ -237,7 +237,7 @@ function w(e, t = Date.now()) {
 	return Number.isFinite(n) ? Math.min(Math.max(n - t + h.AVAILABILITY_BOUNDARY_SKEW, h.AVAILABILITY_BOUNDARY_SKEW), h.MAX_TIMER_DELAY) : null;
 }
 function T() {
-	let { state: e, dispatch: t, config: n } = O();
+	let { state: e, dispatch: t, config: n } = D();
 	return r(() => {
 		let e = new b({
 			baseUrl: n.apiUrl,
@@ -297,14 +297,14 @@ function ee({ children: e, ...t }) {
 	return /* @__PURE__ */ u(E.Provider, {
 		value: o,
 		children: [
-			/* @__PURE__ */ l(D, {}),
 			/* @__PURE__ */ l(te, {}),
+			/* @__PURE__ */ l(ne, {}),
 			e
 		]
 	});
 }
-function D() {
-	let { dispatch: e, config: t } = O(), n = o(!1);
+function te() {
+	let { dispatch: e, config: t } = D(), n = o(!1);
 	return r(() => {
 		if (n.current) return;
 		n.current = !0;
@@ -327,23 +327,23 @@ function D() {
 		e
 	]), null;
 }
-function te() {
+function ne() {
 	return T(), null;
 }
-function O() {
+function D() {
 	let e = n(E);
 	if (!e) throw Error("useChatContext must be used within a ChatProvider");
 	return e;
 }
 // src/components/Badge.tsx
-function k({ count: e }) {
+function O({ count: e }) {
 	return e <= 0 ? null : /* @__PURE__ */ l("span", {
 		className: "acx:absolute acx:-top-1.5 acx:-right-1.5 acx:min-w-[18px] acx:h-[18px] acx:flex acx:items-center acx:justify-center acx:bg-red-600 acx:text-white acx:text-[10px] acx:font-bold acx:rounded-full acx:px-1 acx:leading-none",
 		children: e > 99 ? "99+" : String(e)
 	});
 }
 // src/icons/index.tsx
-function ne({ className: e }) {
+function re({ className: e }) {
 	return /* @__PURE__ */ l("svg", {
 		className: e,
 		width: "24",
@@ -357,7 +357,7 @@ function ne({ className: e }) {
 		children: /* @__PURE__ */ l("path", { d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" })
 	});
 }
-function A({ className: e }) {
+function k({ className: e }) {
 	return /* @__PURE__ */ u("svg", {
 		className: e,
 		width: "24",
@@ -371,7 +371,7 @@ function A({ className: e }) {
 		children: [/* @__PURE__ */ l("path", { d: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" }), /* @__PURE__ */ l("path", { d: "M13.73 21a2 2 0 0 1-3.46 0" })]
 	});
 }
-function j({ className: e }) {
+function A({ className: e }) {
 	return /* @__PURE__ */ u("svg", {
 		className: e,
 		width: "24",
@@ -398,7 +398,7 @@ function j({ className: e }) {
 		]
 	});
 }
-function re({ className: e }) {
+function ie({ className: e }) {
 	return /* @__PURE__ */ u("svg", {
 		className: e,
 		width: "24",
@@ -417,7 +417,7 @@ function re({ className: e }) {
 		}), /* @__PURE__ */ l("polygon", { points: "22 2 15 22 11 13 2 9 22 2" })]
 	});
 }
-function ie({ className: e }) {
+function ae({ className: e }) {
 	return /* @__PURE__ */ u("svg", {
 		className: e,
 		width: "24",
@@ -441,7 +441,7 @@ function ie({ className: e }) {
 		})]
 	});
 }
-function ae({ className: e }) {
+function oe({ className: e }) {
 	return /* @__PURE__ */ l("svg", {
 		className: e,
 		width: "24",
@@ -456,39 +456,40 @@ function ae({ className: e }) {
 	});
 }
 // src/ChatLauncher.tsx
-function M({ isOpen: e, onClick: t, position: n }) {
-	let { state: r } = O();
+function j({ isOpen: e, onClick: t, position: n, buttonRef: r }) {
+	let { state: i } = D();
 	return /* @__PURE__ */ l("div", {
 		className: `acx:fixed acx:bottom-4 acx:sm:bottom-6 ${n === "bottom-right" ? "acx:right-4 acx:sm:right-6" : "acx:left-4 acx:sm:left-6"} acx:z-[9999]`,
 		children: /* @__PURE__ */ l("button", {
+			ref: r,
 			onClick: t,
 			className: "acx-launcher-btn acx:relative acx:w-11 acx:h-11 acx:rounded-full acx:shadow-lg acx:transition-all acx:hover:scale-105 acx:flex acx:items-center acx:justify-center",
-			"aria-label": e ? "Close help" : N(r.unreadCount),
+			"aria-label": e ? "Close help" : M(i.unreadCount),
 			children: e ? /* @__PURE__ */ l("span", {
 				className: "acx-launcher-icon-stroke",
-				children: /* @__PURE__ */ l(ie, { className: "acx:w-5 acx:h-5" })
+				children: /* @__PURE__ */ l(ae, { className: "acx:w-5 acx:h-5" })
 			}) : /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("span", {
 				className: "acx-launcher-icon-stroke",
-				children: /* @__PURE__ */ l(j, { className: "acx:w-6 acx:h-6" })
-			}), r.unreadCount > 0 && /* @__PURE__ */ l(k, { count: r.unreadCount })] })
+				children: /* @__PURE__ */ l(A, { className: "acx:w-6 acx:h-6" })
+			}), i.unreadCount > 0 && /* @__PURE__ */ l(O, { count: i.unreadCount })] })
 		})
 	});
 }
-function N(e) {
+function M(e) {
 	return e <= 0 ? "Open help" : `Open help, ${e} unread ${e === 1 ? "message" : "messages"}`;
 }
 // src/components/TabBar.tsx
-var P = {
+var N = {
 	id: "messages",
 	label: "Messages",
-	Icon: ne
-}, F = {
+	Icon: re
+}, P = {
 	id: "news",
 	label: "What's new",
-	Icon: A
+	Icon: k
 };
-function I({ activeTab: e, onTabChange: t }) {
-	let { state: n, config: r } = O(), i = (r.whatsNew?.length ?? 0) > 0 ? [P, F] : [P];
+function F({ activeTab: e, onTabChange: t }) {
+	let { state: n, config: r } = D(), i = (r.whatsNew?.length ?? 0) > 0 ? [N, P] : [N];
 	return /* @__PURE__ */ u("div", {
 		className: "acx:flex acx:border-t acx:border-gray-200 acx:bg-white",
 		children: [/* @__PURE__ */ l("nav", {
@@ -502,7 +503,7 @@ function I({ activeTab: e, onTabChange: t }) {
 				className: `acx:flex-1 acx:flex acx:flex-col acx:items-center acx:py-2 acx:gap-0.5 acx:relative acx:transition-colors acx:border-b-2 ${e === r ? "acx:text-primary-600 acx:border-primary-600" : "acx:text-gray-500 acx:border-transparent acx:hover:text-primary-600"}`,
 				children: [/* @__PURE__ */ u("div", {
 					className: "acx:relative",
-					children: [/* @__PURE__ */ l(a, { className: "acx:w-5 acx:h-5" }), r === "messages" && n.unreadCount > 0 && /* @__PURE__ */ l(k, { count: n.unreadCount })]
+					children: [/* @__PURE__ */ l(a, { className: "acx:w-5 acx:h-5" }), r === "messages" && n.unreadCount > 0 && /* @__PURE__ */ l(O, { count: n.unreadCount })]
 				}), /* @__PURE__ */ l("span", {
 					className: "acx:text-[10px] acx:font-medium",
 					children: i
@@ -513,7 +514,7 @@ function I({ activeTab: e, onTabChange: t }) {
 			target: "_blank",
 			rel: "noopener noreferrer",
 			className: "acx:flex-1 acx:flex acx:flex-col acx:items-center acx:py-2 acx:gap-0.5 acx:transition-colors acx:border-b-2 acx:border-transparent acx:text-gray-500 acx:hover:text-primary-600",
-			children: [/* @__PURE__ */ l(j, { className: "acx:w-5 acx:h-5" }), /* @__PURE__ */ u("span", {
+			children: [/* @__PURE__ */ l(A, { className: "acx:w-5 acx:h-5" }), /* @__PURE__ */ u("span", {
 				className: "acx:text-[10px] acx:font-medium",
 				children: ["Help", /* @__PURE__ */ l("span", {
 					className: "acx:sr-only",
@@ -524,9 +525,9 @@ function I({ activeTab: e, onTabChange: t }) {
 	});
 }
 // src/hooks/useLocalStorage.ts
-var L = "acrux_chat_";
-function R(e, n) {
-	let r = `${L}${e}`, [i, a] = s(() => {
+var I = "acrux_chat_";
+function L(e, n) {
+	let r = `${I}${e}`, [i, a] = s(() => {
 		try {
 			let e = window.localStorage.getItem(r);
 			return e ? JSON.parse(e) : n;
@@ -542,7 +543,7 @@ function R(e, n) {
 	}, [r])];
 }
 // src/utils/url.ts
-function z() {
+function R() {
 	let e = new URLSearchParams(window.location.search), t = "";
 	if (document.referrer) try {
 		let e = new URL(document.referrer);
@@ -556,7 +557,7 @@ function z() {
 		utm_campaign: e.get("utm_campaign") ?? void 0
 	};
 }
-function B(e) {
+function z(e) {
 	try {
 		let t = new URL(e);
 		return t.protocol === "http:" || t.protocol === "https:";
@@ -565,14 +566,14 @@ function B(e) {
 	}
 }
 // src/hooks/useChatSession.ts
-var V = "acrux_chat_chat_access_token", H = "https://challenges.cloudflare.com/turnstile/v0/api.js", U = 5e3;
-function W() {
+var B = "acrux_chat_chat_access_token", V = "https://challenges.cloudflare.com/turnstile/v0/api.js", H = 5e3;
+function U() {
 	return new Promise((e) => {
 		let t = !1, n, r = document.createElement("div");
 		r.style.display = "none", document.body.appendChild(r);
 		let i = (i) => {
 			t || (t = !0, clearTimeout(a), n !== void 0 && clearInterval(n), r.remove(), e(i));
-		}, a = setTimeout(() => i(null), U), o = () => {
+		}, a = setTimeout(() => i(null), H), o = () => {
 			if (!t) try {
 				let e = window.turnstile;
 				if (!e) {
@@ -592,7 +593,7 @@ function W() {
 		try {
 			if (!document.getElementById("cf-turnstile-script")) {
 				let e = document.createElement("script");
-				e.id = "cf-turnstile-script", e.src = H, e.async = !0, e.onerror = () => i(null), document.head.appendChild(e);
+				e.id = "cf-turnstile-script", e.src = V, e.async = !0, e.onerror = () => i(null), document.head.appendChild(e);
 			}
 			window.turnstile ? o() : n = window.setInterval(() => {
 				window.turnstile && (n !== void 0 && clearInterval(n), o());
@@ -602,7 +603,7 @@ function W() {
 		}
 	});
 }
-async function G(e) {
+async function W(e) {
 	if (e) try {
 		let t = await e();
 		return typeof t == "string" && t !== "" ? t : void 0;
@@ -610,21 +611,21 @@ async function G(e) {
 		return;
 	}
 }
-function K() {
+function G() {
 	try {
-		return window.sessionStorage.getItem(V);
+		return window.sessionStorage.getItem(B);
 	} catch {
 		return null;
 	}
 }
-function q(e) {
+function K(e) {
 	try {
-		e === null ? window.sessionStorage.removeItem(V) : window.sessionStorage.setItem(V, e);
+		e === null ? window.sessionStorage.removeItem(B) : window.sessionStorage.setItem(B, e);
 	} catch {}
 }
-function J() {
-	let { state: e, dispatch: n, config: i } = O(), [a, c] = R("session_key", null), [l, u] = s(() => (localStorage.removeItem(V), K())), d = o(void 0), f = o(null), p = t((e) => {
-		q(e), u(e);
+function q() {
+	let { state: e, dispatch: n, config: i } = D(), [a, c] = L("session_key", null), [l, u] = s(() => (localStorage.removeItem(B), G())), d = o(void 0), f = o(null), p = t((e) => {
+		K(e), u(e);
 	}, []);
 	d.current || (d.current = new b({
 		baseUrl: i.apiUrl,
@@ -632,7 +633,7 @@ function J() {
 		region: i.region
 	}), l && d.current.setChatToken(l));
 	let m = d.current, h = t(async (t) => {
-		let r = i.mode === "lead" ? z() : void 0, a = await W(), o = await G(i.getIdentityToken);
+		let r = i.mode === "lead" ? R() : void 0, a = await U(), o = await W(i.getIdentityToken);
 		try {
 			n({
 				type: "SET_LOADING",
@@ -737,7 +738,7 @@ function J() {
 	};
 }
 // src/services/websocket.ts
-var oe = [
+var se = [
 	"history",
 	"message",
 	"message_ack",
@@ -746,8 +747,8 @@ var oe = [
 	"heartbeat_ack",
 	"error"
 ];
-function se(e) {
-	return typeof e == "object" && !!e && typeof e.type == "string" && oe.includes(e.type);
+function J(e) {
+	return typeof e == "object" && !!e && typeof e.type == "string" && se.includes(e.type);
 }
 var ce = class {
 	ws = null;
@@ -780,7 +781,7 @@ var ce = class {
 			}, this.ws.onerror = () => {}, this.ws.onmessage = (e) => {
 				try {
 					let t = JSON.parse(e.data);
-					se(t) && this.onMessage(t);
+					J(t) && this.onMessage(t);
 				} catch {}
 			};
 		}
@@ -822,7 +823,7 @@ function le() {
 }
 // src/hooks/useChatWebSocket.ts
 function ue(e, n) {
-	let { state: i, dispatch: a, config: s } = O(), c = o(null), l = o(/* @__PURE__ */ new Map()), u = o(null);
+	let { state: i, dispatch: a, config: s } = D(), c = o(null), l = o(/* @__PURE__ */ new Map()), u = o(null);
 	r(() => {
 		if (!e) return;
 		let t = new ce({
@@ -1119,14 +1120,43 @@ function ve({ agentName: e }) {
 		})]
 	});
 }
+// src/utils/a11y.ts
+function ye(e) {
+	return e.sender_type === "visitor" || e.sender_type === "user";
+}
+function be(e) {
+	return e.sender_type === "system" && e.content_type !== "auto_response" ? e.content : e.sender_name ? `${e.sender_name}: ${e.content}` : e.content;
+}
+function xe(e, t) {
+	if (e.length === 0) return null;
+	let n = new Set(e.map((e) => e.id)), r = t.filter((e) => !ye(e) && !n.has(e.id)).map(be);
+	return r.length > 0 ? r.join(". ") : null;
+}
 // src/components/MessageList.tsx
-function ye({ messages: e, agentTyping: t }) {
-	let n = o(null), i = o(null);
+function Se({ messages: e, agentTyping: t }) {
+	let n = o(null), i = o(null), a = o(e), [d, f] = s({
+		text: "",
+		count: 0
+	});
 	return r(() => {
+		let t = xe(a.current, e);
+		a.current = e, t && f((e) => ({
+			text: t,
+			count: e.count + 1
+		}));
+	}, [e]), r(() => {
 		n.current?.scrollIntoView({ behavior: "smooth" });
-	}, [e.length, t.is_typing]), /* @__PURE__ */ u("div", {
+	}, [e.length, t.is_typing]), /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("div", {
+		className: "acx:sr-only",
+		"aria-live": "polite",
+		"aria-atomic": "true",
+		children: /* @__PURE__ */ l("span", { children: d.text }, d.count)
+	}), /* @__PURE__ */ u("div", {
 		ref: i,
 		className: "acx:flex-1 acx:overflow-y-auto acx:px-4 acx:py-3 acx:space-y-1",
+		role: "log",
+		"aria-live": "off",
+		"aria-label": "Conversation",
 		children: [
 			e.map((t, n) => {
 				let r = e[n - 1], i = !r || !me(r.created_at, t.created_at);
@@ -1141,10 +1171,10 @@ function ye({ messages: e, agentTyping: t }) {
 			t.is_typing && /* @__PURE__ */ l(ve, { agentName: t.agent_name }),
 			/* @__PURE__ */ l("div", { ref: n })
 		]
-	});
+	})] });
 }
 // src/components/MessageInput.tsx
-function be({ onSend: e, onTyping: n, onFileUpload: r, mode: i, disabled: a, placeholder: d }) {
+function Ce({ onSend: e, onTyping: n, onFileUpload: r, mode: i, disabled: a, placeholder: d }) {
 	let [f, p] = s(""), m = o(null), h = o(void 0), _ = t(() => {
 		let t = f.trim();
 		t && !a && (e(t), p(""), n?.(!1));
@@ -1166,7 +1196,7 @@ function be({ onSend: e, onTyping: n, onFileUpload: r, mode: i, disabled: a, pla
 					className: "acx:p-1.5 acx:text-gray-400 acx:hover:text-gray-600 acx:transition-colors acx:flex-shrink-0",
 					"aria-label": "Attach file",
 					type: "button",
-					children: /* @__PURE__ */ l(ae, { className: "acx:w-5 acx:h-5" })
+					children: /* @__PURE__ */ l(oe, { className: "acx:w-5 acx:h-5" })
 				}), /* @__PURE__ */ l("input", {
 					ref: m,
 					type: "file",
@@ -1198,7 +1228,7 @@ function be({ onSend: e, onTyping: n, onFileUpload: r, mode: i, disabled: a, pla
 					className: "acx:p-1.5 acx:text-primary-600 acx:transition-colors acx:flex-shrink-0 acx:enabled:hover:text-primary-700 acx:disabled:text-gray-300 acx:disabled:cursor-not-allowed",
 					"aria-label": "Send message",
 					type: "button",
-					children: /* @__PURE__ */ l(re, { className: "acx:w-5 acx:h-5" })
+					children: /* @__PURE__ */ l(ie, { className: "acx:w-5 acx:h-5" })
 				})
 			]
 		})
@@ -1271,7 +1301,7 @@ function $({ isConnected: e, retryCount: t }) {
 	});
 }
 // src/components/LeadCaptureForm.tsx
-function xe({ onSubmit: e, loading: t }) {
+function we({ onSubmit: e, loading: t }) {
 	let [n, r] = s(""), [i, a] = s("");
 	return /* @__PURE__ */ u("form", {
 		onSubmit: (t) => {
@@ -1326,8 +1356,8 @@ function xe({ onSubmit: e, loading: t }) {
 	});
 }
 // src/tabs/MessagesTab.tsx
-function Se() {
-	let { state: e, dispatch: n, config: i } = O(), { session: a, sessionKey: d, accessToken: f, createSession: p } = J(), { sendMessage: m, sendTyping: h, isConnected: g } = ue(d, f), _ = e.operatingHours?.is_online ?? !1, v = e.operatingHours?.offline_message, y = e.operatingHours?.response_time, [b, x] = s(!1), S = o(null);
+function Te() {
+	let { state: e, dispatch: n, config: i } = D(), { session: a, sessionKey: d, accessToken: f, createSession: p } = q(), { sendMessage: m, sendTyping: h, isConnected: g } = ue(d, f), _ = e.operatingHours?.is_online ?? !1, v = e.operatingHours?.offline_message, y = e.operatingHours?.response_time, [b, x] = s(!1), S = o(null);
 	r(() => {
 		g && S.current && (m(S.current), S.current = null);
 	}, [g, m]);
@@ -1385,7 +1415,7 @@ function Se() {
 				offlineMessage: v,
 				responseTime: y
 			}),
-			/* @__PURE__ */ l(xe, {
+			/* @__PURE__ */ l(we, {
 				onSubmit: w,
 				loading: e.loading
 			})
@@ -1442,11 +1472,11 @@ function Se() {
 						]
 					})
 				] })
-			}) : /* @__PURE__ */ l(ye, {
+			}) : /* @__PURE__ */ l(Se, {
 				messages: e.messages,
 				agentTyping: e.agentTyping
 			}),
-			/* @__PURE__ */ l(be, {
+			/* @__PURE__ */ l(Ce, {
 				onSend: C,
 				onTyping: h,
 				mode: i.mode,
@@ -1457,25 +1487,25 @@ function Se() {
 	});
 }
 // src/components/WhatsNewCard.tsx
-var Ce = {
+var Ee = {
 	update: "acx:bg-green-100 acx:text-green-700",
 	notice: "acx:bg-orange-100 acx:text-orange-700",
 	digest: "acx:bg-blue-100 acx:text-blue-700"
-}, we = {
+}, De = {
 	update: "New",
 	notice: "Service notice",
 	digest: "Round-up"
 };
-function Te({ entry: e }) {
-	let t = e.read_more_url && B(e.read_more_url) ? e.read_more_url : null;
+function Oe({ entry: e }) {
+	let t = e.read_more_url && z(e.read_more_url) ? e.read_more_url : null;
 	return /* @__PURE__ */ u("article", {
 		className: "acx:p-4 acx:border acx:border-gray-200 acx:rounded-xl",
 		children: [
 			/* @__PURE__ */ u("div", {
 				className: "acx:flex acx:items-center acx:gap-2 acx:mb-2",
 				children: [/* @__PURE__ */ l("span", {
-					className: `acx:text-[10px] acx:font-semibold acx:px-2 acx:py-0.5 acx:rounded-full ${Ce[e.category] ?? "acx:bg-gray-100 acx:text-gray-700"}`,
-					children: we[e.category] ?? e.category
+					className: `acx:text-[10px] acx:font-semibold acx:px-2 acx:py-0.5 acx:rounded-full ${Ee[e.category] ?? "acx:bg-gray-100 acx:text-gray-700"}`,
+					children: De[e.category] ?? e.category
 				}), /* @__PURE__ */ l("span", {
 					className: "acx:text-[10px] acx:text-gray-500",
 					children: Z(e.sent_at)
@@ -1500,8 +1530,8 @@ function Te({ entry: e }) {
 	});
 }
 // src/tabs/NewsTab.tsx
-function Ee() {
-	let { config: e } = O(), t = e.whatsNew ?? [];
+function ke() {
+	let { config: e } = D(), t = e.whatsNew ?? [];
 	return /* @__PURE__ */ u("div", {
 		className: "acx:flex acx:flex-col acx:h-full acx:overflow-y-auto",
 		children: [/* @__PURE__ */ u("div", {
@@ -1521,25 +1551,35 @@ function Ee() {
 					className: "acx:text-sm acx:text-gray-400",
 					children: "Nothing new right now"
 				})
-			}) : t.map((e) => /* @__PURE__ */ l(Te, { entry: e }, e.id))
+			}) : t.map((e) => /* @__PURE__ */ l(Oe, { entry: e }, e.id))
 		})]
 	});
 }
 // src/ChatWidget.tsx
-function De(e) {
+function Ae(e) {
 	return /* @__PURE__ */ l(ee, {
 		...e,
-		children: /* @__PURE__ */ l(Oe, { position: e.position ?? m.POSITION })
+		children: /* @__PURE__ */ l(je, { position: e.position ?? m.POSITION })
 	});
 }
-function Oe({ position: e }) {
-	let { state: t, dispatch: n } = O(), [r, i] = s(!1);
-	return /* @__PURE__ */ u("div", {
+function je({ position: e }) {
+	let { state: t, dispatch: n } = D(), [i, a] = s(!1), c = o(null), d = o(null);
+	return r(() => {
+		i && c.current?.focus({ preventScroll: !0 });
+	}, [i]), r(() => {
+		if (!i) return;
+		let e = (e) => {
+			e.key === "Escape" && !e.isComposing && (a(!1), d.current?.focus({ preventScroll: !0 }));
+		};
+		return document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e);
+	}, [i]), /* @__PURE__ */ u("div", {
 		className: "acrux-chat-widget",
-		children: [r && /* @__PURE__ */ u("div", {
-			className: `acx:fixed acx:bottom-20 ${e === "bottom-right" ? "acx:right-4 acx:sm:right-6" : "acx:left-4 acx:sm:left-6"} acx:z-[9999] acx:w-[380px] acx:max-w-[calc(100vw-2rem)] acx:h-[600px] acx:max-h-[calc(100vh-6rem)] acx:bg-white acx:rounded-2xl acx:shadow-2xl acx:flex acx:flex-col acx:overflow-hidden acx:animate-slide-up acx:[@media(max-height:499px)]:inset-0! acx:[@media(max-height:499px)]:h-auto! acx:[@media(max-height:499px)]:max-h-none! acx:[@media(max-height:499px)]:w-auto! acx:[@media(max-height:499px)]:max-w-none! acx:[@media(max-height:499px)]:rounded-none! acx:[@media(max-height:499px)]:overflow-y-auto!`,
+		children: [i && /* @__PURE__ */ u("div", {
+			className: `acx:fixed acx:bottom-20 ${e === "bottom-right" ? "acx:right-4 acx:sm:right-6" : "acx:left-4 acx:sm:left-6"} acx:z-[9999] acx:w-[380px] acx:max-w-[calc(100vw-2rem)] acx:h-[600px] acx:max-h-[calc(100vh-6rem)] acx:bg-white acx:rounded-2xl acx:shadow-2xl acx:flex acx:flex-col acx:overflow-hidden acx:animate-slide-up acx:outline-none acx:[@media(max-height:499px)]:inset-0! acx:[@media(max-height:499px)]:h-auto! acx:[@media(max-height:499px)]:max-h-none! acx:[@media(max-height:499px)]:w-auto! acx:[@media(max-height:499px)]:max-w-none! acx:[@media(max-height:499px)]:rounded-none! acx:[@media(max-height:499px)]:overflow-y-auto!`,
 			role: "dialog",
 			"aria-label": "Chat widget",
+			ref: c,
+			tabIndex: -1,
 			children: [
 				/* @__PURE__ */ u("div", {
 					className: "acx:flex acx:items-center acx:justify-between acx:px-5 acx:py-4 acx:bg-primary-600 acx:text-white",
@@ -1561,7 +1601,9 @@ function Oe({ position: e }) {
 							children: "Acrux Chat"
 						})]
 					}), /* @__PURE__ */ l("button", {
-						onClick: () => i(!1),
+						onClick: () => {
+							a(!1), d.current?.focus({ preventScroll: !0 });
+						},
 						className: "acx:p-1 acx:rounded-md acx:bg-white acx:transition-colors acx:hover:bg-gray-100",
 						"aria-label": "Close chat",
 						children: /* @__PURE__ */ l("svg", {
@@ -1578,9 +1620,9 @@ function Oe({ position: e }) {
 				}),
 				/* @__PURE__ */ u("div", {
 					className: "acx:flex-1 acx:overflow-hidden acx:[@media(max-height:499px)]:flex-none! acx:[@media(max-height:499px)]:min-h-[16rem]!",
-					children: [t.activeTab === "messages" && /* @__PURE__ */ l(Se, {}), t.activeTab === "news" && /* @__PURE__ */ l(Ee, {})]
+					children: [t.activeTab === "messages" && /* @__PURE__ */ l(Te, {}), t.activeTab === "news" && /* @__PURE__ */ l(ke, {})]
 				}),
-				/* @__PURE__ */ l(I, {
+				/* @__PURE__ */ l(F, {
 					activeTab: t.activeTab,
 					onTabChange: (e) => n({
 						type: "SET_TAB",
@@ -1588,11 +1630,12 @@ function Oe({ position: e }) {
 					})
 				})
 			]
-		}), /* @__PURE__ */ l(M, {
-			isOpen: r,
-			onClick: () => i(!r),
-			position: e
+		}), /* @__PURE__ */ l(j, {
+			isOpen: i,
+			onClick: () => a(!i),
+			position: e,
+			buttonRef: d
 		})]
 	});
 }
-export { De as ChatWidget };
+export { Ae as ChatWidget };
