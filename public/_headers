@@ -1,0 +1,8 @@
+# CORS for the widget's static files, so acrux.education can load them with
+# integrity checks (PLATDEV-1664). Until 2 Dec 2026 a Cloudflare response-header
+# rule in acrux-infra (cloudflare/response-headers.tf) set these; it moved here
+# to free one of the zone's 25 Transform Rules.
+/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: *
